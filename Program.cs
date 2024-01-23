@@ -9,9 +9,9 @@ namespace Betyg
             string[] ämnen = {"Matematik", "Engelska", "Fysik", "Hemkunskap", "Idrott", "Slöjd",
              "Biologi", "Historia", "Religion", "Naturkunskap", "Kemi", "Teknik", "Svenska", "Moderna Språk"};
             int[] poäng = new int[14];
-            // char[] betyg = {'A', 'B', 'C', 'D', 'E', 'F'};
-            string[] elevBetyg = new string[14];
-            string[] betyg = { "A", "B", "C", "D", "E", "F" };
+            char[] betyg = {'A', 'B', 'C', 'D', 'E', 'F'};
+            char[] elevBetyg = new char[14];
+            //string[] betyg = { "A", "B", "C", "D", "E", "F" };
 
             for (int i = 0; i < 14; i++)
             {
@@ -54,7 +54,7 @@ namespace Betyg
                 }
                 else
                 {
-                    Console.WriteLine("fail");
+                    Console.WriteLine("Felaktigt värde");
                 }
             }
 
