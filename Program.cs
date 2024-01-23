@@ -9,15 +9,25 @@ namespace Betyg
             string[] ämnen = {"Matematik", "Engelska", "Fysik", "Hemkunskap", "Idrott", "Slöjd",
              "Biologi", "Historia", "Religion", "Naturkunskap", "Kemi", "Teknik", "Svenska", "Moderna Språk"};
             int[] poäng = new int[14];
-            char[] betyg = {'A', 'B', 'C', 'D', 'E', 'F'};
+            char[] betyg = { 'A', 'B', 'C', 'D', 'E', 'F' };
             char[] elevBetyg = new char[14];
             //string[] betyg = { "A", "B", "C", "D", "E", "F" };
 
             for (int i = 0; i < 14; i++)
             {
+                poäng[i] = LäsPoäng(ämnen[i]);
+            }
+
+
+            static int LäsPoäng(string ämnen)
+            {
+                int poäng;
                 Console.WriteLine("Skriv din betygspoäng för ämnet: ");
-                Console.WriteLine(ämnen[i]);
-                poäng[i] = Convert.ToInt32(Console.ReadLine());
+                Console.WriteLine(ämnen);
+                poäng = Convert.ToInt32(Console.ReadLine());
+
+
+                return poäng;
             }
 
             for (int i = 0; i < 14; i++)
