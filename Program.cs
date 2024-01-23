@@ -7,7 +7,7 @@ namespace Betyg
         static void Main()
         {
 
-        // Här har jag skapat en array med namn "ämnen" som innehåller 14 olika värden
+            // Här har jag skapat en array med namn "ämnen" som innehåller 14 olika värden
             string[] ämnen = {"Matematik", "Engelska", "Fysik", "Hemkunskap", "Idrott", "Slöjd",
              "Biologi", "Historia", "Religion", "Naturkunskap", "Kemi", "Teknik", "Svenska", "Moderna Språk"};
             int[] poäng = new int[14];
@@ -15,18 +15,29 @@ namespace Betyg
             char[] elevBetyg = new char[14];
             //string[] betyg = { "A", "B", "C", "D", "E", "F" };
 
-        // Här anropar jag funktionen LäsPoäng med en for-loop. För varje iteration så lagras ett betygsvärde i arrayen "poäng".
+            // Här anropar jag funktionen LäsPoäng med en for-loop. För varje iteration så lagras ett betygsvärde i arrayen "poäng".
             for (int i = 0; i < 14; i++)
             {
                 poäng[i] = LäsPoäng(ämnen[i]);
             }
+            for (int i = 0; i < 14; i++)
+            {
+                elevBetyg[i] = BetygSiffra(poäng[i]);
+            }
 
-        // Här är den lokala metoden "LäsPoäng" som ber användaren skriva in betygsdpoängen i respektive ämne. Funktionen eller metoden
-        // tar in ett värde som är en sträng och returnerar en variabel int.
+              Console.WriteLine("Dina betyg:"); 
+            for (int i = 0; i < 14; i++)
+            {   
+                Console.WriteLine(ämnen[i] + "  " + elevBetyg[i]);
+            }
+
+
+            // Här är den lokala metoden "LäsPoäng" som ber användaren skriva in betygsdpoängen i respektive ämne. Funktionen eller metoden
+            // tar in ett värde som är en sträng och returnerar en variabel int.
             static int LäsPoäng(string ämnen)
             {
-            
-            // Jag deklarerar här en lokal variabel poäng som inte är samma som "poäng" i Main().
+
+                // Jag deklarerar här en lokal variabel poäng som inte är samma som "poäng" i Main().
                 int poäng;
                 Console.WriteLine("Skriv din betygspoäng för ämnet: ");
                 Console.WriteLine(ämnen);
@@ -35,47 +46,38 @@ namespace Betyg
                 return poäng;
             }
 
-            for (int i = 0; i < 14; i++)
+            static char BetygSiffra(int poäng)
             {
-                if (poäng[i] == 100)
+                char[] betyg = { 'A', 'B', 'C', 'D', 'E', 'F' };
+
+                if (poäng == 100)
                 {
-                    elevBetyg[i] = betyg[0];
-                    Console.WriteLine(elevBetyg[i]);
+                    return betyg[0];
                 }
-                else if (poäng[i] == 90)
+                else if (poäng == 90)
                 {
-                    elevBetyg[i] = betyg[1];
-                    Console.WriteLine(elevBetyg[i]);
+                    return betyg[1];
                 }
-                else if (poäng[i] == 80)
+                else if (poäng == 80)
                 {
-                    elevBetyg[i] = betyg[2];
-                    Console.WriteLine(elevBetyg[i]);
+                    return betyg[2];
                 }
-                else if (poäng[i] == 70)
+                else if (poäng == 70)
                 {
-                    elevBetyg[i] = betyg[3];
-                    Console.WriteLine(elevBetyg[i]);
+                    return betyg[3];
                 }
-                else if (poäng[i] == 60)
+                else if (poäng == 60)
                 {
-                    elevBetyg[i] = betyg[4];
-                    Console.WriteLine(elevBetyg[i]);
+                    return betyg[4];
                 }
-                else if (poäng[i] == 50)
+                else if (poäng == 50)
                 {
-                    elevBetyg[i] = betyg[5];
-                    Console.WriteLine(elevBetyg[i]);
+                    return betyg[5];
                 }
                 else
                 {
-                    Console.WriteLine("Felaktigt värde");
+                    return 'X';
                 }
-            }
-
-            for (int i = 0; i < 14; i++)
-            {
-                // Console.WriteLine(elevBetyg[i]);
             }
         }
     }
