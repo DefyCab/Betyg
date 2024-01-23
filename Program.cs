@@ -6,6 +6,8 @@ namespace Betyg
     {
         static void Main()
         {
+
+        // Här har jag skapat en array med namn "ämnen" som innehåller 14 olika värden
             string[] ämnen = {"Matematik", "Engelska", "Fysik", "Hemkunskap", "Idrott", "Slöjd",
              "Biologi", "Historia", "Religion", "Naturkunskap", "Kemi", "Teknik", "Svenska", "Moderna Språk"};
             int[] poäng = new int[14];
@@ -13,19 +15,22 @@ namespace Betyg
             char[] elevBetyg = new char[14];
             //string[] betyg = { "A", "B", "C", "D", "E", "F" };
 
+        // Här anropar jag funktionen LäsPoäng med en for-loop. För varje iteration så lagras ett betygsvärde i arrayen "poäng".
             for (int i = 0; i < 14; i++)
             {
                 poäng[i] = LäsPoäng(ämnen[i]);
             }
 
-
+        // Här är den lokala metoden "LäsPoäng" som ber användaren skriva in betygsdpoängen i respektive ämne. Funktionen eller metoden
+        // tar in ett värde som är en sträng och returnerar en variabel int.
             static int LäsPoäng(string ämnen)
             {
+            
+            // Jag deklarerar här en lokal variabel poäng som inte är samma som "poäng" i Main().
                 int poäng;
                 Console.WriteLine("Skriv din betygspoäng för ämnet: ");
                 Console.WriteLine(ämnen);
                 poäng = Convert.ToInt32(Console.ReadLine());
-
 
                 return poäng;
             }
