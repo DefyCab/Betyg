@@ -1,0 +1,14 @@
+C:\Users\Love\CsharpKurs\Betyg\Betyg\bin\Debug\net8.0\Betyg.exe
+C:\Users\Love\CsharpKurs\Betyg\Betyg\bin\Debug\net8.0\Betyg.deps.json
+C:\Users\Love\CsharpKurs\Betyg\Betyg\bin\Debug\net8.0\Betyg.runtimeconfig.json
+C:\Users\Love\CsharpKurs\Betyg\Betyg\bin\Debug\net8.0\Betyg.dll
+C:\Users\Love\CsharpKurs\Betyg\Betyg\bin\Debug\net8.0\Betyg.pdb
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\Betyg.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\Betyg.AssemblyInfoInputs.cache
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\Betyg.AssemblyInfo.cs
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\Betyg.csproj.CoreCompileInputs.cache
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\Betyg.dll
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\refint\Betyg.dll
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\Betyg.pdb
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\Betyg.genruntimeconfig.cache
+C:\Users\Love\CsharpKurs\Betyg\Betyg\obj\Debug\net8.0\ref\Betyg.dll
