@@ -25,12 +25,19 @@ namespace Betyg
                 elevBetyg[i] = BetygSiffra(poäng[i]);
             }
 
-              Console.WriteLine("Dina betyg:"); 
-            for (int i = 0; i < 14; i++)
-            {   
-                Console.WriteLine(ämnen[i] + "  " + elevBetyg[i]);
-            }
+            SkrivUtBetyg(ämnen, elevBetyg);
 
+            // Här är metoden SkriUtBetyg som tar emot en array med ämnen och en array med betygsiffra som är konverterad
+            // från användarens inmatning och sparad i ordning 0-13(14 st). Här paras varje inmatning ihop med respektive ämne och visar betyget i siffror.        
+            static void SkrivUtBetyg(string [] ämnen, char [] elevBetyg){
+
+            Console.WriteLine("Dina betyg:\n");
+
+            for (int i = 0; i < 14; i++)
+            {
+                Console.WriteLine(ämnen[i] + "   " + elevBetyg[i]);
+            }
+            }
 
             // Här är den lokala metoden "LäsPoäng" som ber användaren skriva in betygsdpoängen i respektive ämne. Funktionen eller metoden
             // tar in ett värde som är en sträng och returnerar en variabel int.
