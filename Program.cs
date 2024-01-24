@@ -8,10 +8,11 @@ namespace Betyg
         {
 
             // Här har jag skapat en array med namn "ämnen" som innehåller 14 olika värden
-            string[] ämnen = {"Matematik", "Engelska", "Fysik", "Hemkunskap", "Idrott", "Slöjd",
-             "Biologi", "Historia", "Religion", "Naturkunskap", "Kemi", "Teknik", "Svenska", "Moderna Språk"};
+            // Vs-code vill byta ut {} till [] runt arrayen så jag ändrar det.
+            string[] ämnen = ["Matematik", "Engelska", "Fysik", "Hemkunskap", "Idrott", "Slöjd",
+             "Biologi", "Historia", "Religion", "Naturkunskap", "Kemi", "Teknik", "Svenska", "Moderna Språk"];
             int[] poäng = new int[14];
-            char[] betyg = { 'A', 'B', 'C', 'D', 'E', 'F' };
+            char[] betyg = [ 'A', 'B', 'C', 'D', 'E', 'F' ];
             char[] elevBetyg = new char[14];
             //string[] betyg = { "A", "B", "C", "D", "E", "F" };
 
@@ -27,7 +28,7 @@ namespace Betyg
 
             Console.WriteLine("Du har fyllt i dina betygspoäng. Du har nu två val:\n");
             Console.WriteLine("Skriv ut en lista med dina betyg (1)\nSe statistik om dina betyg(2)");
-            Console.WriteLine("Gör ditt val: ");
+            Console.WriteLine("\nGör ditt val: ");
             int anvandarVal = Convert.ToInt32(Console.ReadLine());
 
             if (anvandarVal == 1)
@@ -100,17 +101,19 @@ namespace Betyg
                 }
                 else
                 {
-            // Vid felaktig inmatning returneras bokstaven "X". Kanske är det bättre med en varning eller att programmet avslutas då.
-            // Statistiken blir nämligen fel. TODO felhantering inmatning.
+                    // Vid felaktig inmatning returneras bokstaven "X". Kanske är det bättre med en varning eller att programmet avslutas då.
+                    // Statistiken blir nämligen fel. TODO felhantering inmatning.
                     return 'X';
                 }
             }
 
-            // Statistik metoden använder en forEach loop som adderar värdet 1 till respektive variabel vilken motsvarar betyget."
+            // Statistik metoden använder en forEach loop som adderar värdet 1 till respektive position i antalBetyg arrayen.
+            // Antal betyg är då lätt att skriva ut genom att anropa repsektive position i arrayen.
+            // Den totala betygspoängen sparas i en variabel och adderas under varje iteration.
 
             static void Statistik(char[] elevBetyg)
             {
-
+                Console.WriteLine();
                 int[] antalBetyg = new int[6];
                 int totalBetygsPoäng = 0;
 
@@ -148,17 +151,28 @@ namespace Betyg
                     }
                 }
 
-                // Resultatet skrivs ut på skärmen.
-                Console.WriteLine("\nDu har " + antalBetyg[0] + "st A.");
-                Console.WriteLine("Du har " + antalBetyg[1] + "st B.");
-                Console.WriteLine("Du har " + antalBetyg[2] + "st C.");
-                Console.WriteLine("Du har " + antalBetyg[3] + "st D.");
-                Console.WriteLine("Du har " + antalBetyg[4] + "st E.");
-                Console.WriteLine("Du har " + antalBetyg[5] + "st F.");
-                Console.WriteLine("\nDin totala betygspoäng är: " + totalBetygsPoäng);
+                // Resultatet skrivs ut på skärmen genom en for loop som använder en lokal variabel för att printa ut betygssiffran.
+
+                for (int i = 0; i < 6; i++)
+                {
+                    char[] betyg = ['A', 'B', 'C', 'D', 'E', 'F'];
+                    Console.WriteLine("Du har " + antalBetyg[i] + " st " + betyg[i]);
+                }
+                    Console.WriteLine("\nDin totala betygspoäng är: " + totalBetygsPoäng);
             }
 
-            Console.WriteLine("\nTack för att du använde programmet Betygsappen!");
+            Console.WriteLine("\nTack för att du använde programmet Betygsappen!\n");
         }
     }
+
+// Slutkommentar: Det var väldigt roligt att skriva det här programmet! Jag har tidigare programmerat en del i JavaScript. 
+// Syntaxen är lik men inte identisk, men nu i tredje uppgiften börjar jag få kläm på hur man använder metoder (elelr funktioner) vilket
+// är grunden i JavaScript (att skriva egna funktioner). Arrayer har jag arbetat ganska mycket med och tycker det är roligt att jobba med data.
+
+// Jag avänder mig av git så jag kan gå fram och tillbaka i koden genom verisionhistorik. Det gör det enklare om man vill exprimentera och sen 
+// börja om. Git reset --hard HEAD är ett populärt kommando för min del!
+
+// Jag är fortfarande lite osäker på vad som egentligen menas med Pseudocode så tar gärna emot feedback där.
+
+// Love Bellinder, den 24 januari 2023.
 }
