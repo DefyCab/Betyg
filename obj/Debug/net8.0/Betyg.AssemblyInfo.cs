@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Betyg")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d4d3e90264cda5e754b01b054b773b34ff3f1f20")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54a8dbbe3acff15fcfd7a8da5eacab3119ecc97b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Betyg")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Betyg")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -100,6 +100,8 @@ namespace Betyg
                 }
                 else
                 {
+            // Vid felaktig inmatning returneras bokstaven "X". Kanske är det bättre med en varning eller att programmet avslutas då.
+            // Statistiken blir nämligen fel. TODO felhantering inmatning.
                     return 'X';
                 }
             }
@@ -108,48 +110,52 @@ namespace Betyg
 
             static void Statistik(char[] elevBetyg)
             {
-                int A = 0;
-                int B = 0;
-                int C = 0;
-                int D = 0;
-                int E = 0;
-                int F = 0;
+
+                int[] antalBetyg = new int[6];
+                int totalBetygsPoäng = 0;
 
                 foreach (char betyg in elevBetyg)
                 {
                     if (betyg == 'A')
                     {
-                        A += 1;
+                        antalBetyg[0] += 1;
+                        totalBetygsPoäng += 100;
                     }
                     else if (betyg == 'B')
                     {
-                        B += 1;
+                        antalBetyg[1] += 1;
+                        totalBetygsPoäng += 90;
                     }
                     else if (betyg == 'C')
                     {
-                        C += 1;
+                        antalBetyg[2] += 1;
+                        totalBetygsPoäng += 80;
                     }
                     else if (betyg == 'D')
                     {
-                        D += 1;
+                        antalBetyg[3] += 1;
+                        totalBetygsPoäng += 70;
                     }
                     else if (betyg == 'E')
                     {
-                        E += 1;
+                        antalBetyg[4] += 1;
+                        totalBetygsPoäng += 60;
                     }
                     else if (betyg == 'F')
                     {
-                        F += 1;
+                        antalBetyg[5] += 1;
+                        totalBetygsPoäng += 50;
                     }
                 }
 
                 // Resultatet skrivs ut på skärmen.
-                Console.WriteLine("Du har " + A + "st A.");
-                Console.WriteLine("Du har " + B + "st B.");
-                Console.WriteLine("Du har " + C + "st C.");
-                Console.WriteLine("Du har " + D + "st D.");
-                Console.WriteLine("Du har " + E + "st E.");
-                Console.WriteLine("Du har " + F + "st F.");
+                Console.WriteLine("\nDu har " + antalBetyg[0] + "st A.");
+                Console.WriteLine("Du har " + antalBetyg[1] + "st B.");
+                Console.WriteLine("Du har " + antalBetyg[2] + "st C.");
+                Console.WriteLine("Du har " + antalBetyg[3] + "st D.");
+                Console.WriteLine("Du har " + antalBetyg[4] + "st E.");
+                Console.WriteLine("Du har " + antalBetyg[5] + "st F.");
+                Console.WriteLine("\nDin totala betygspoäng är: " + totalBetygsPoäng);
             }
 
             Console.WriteLine("\nTack för att du använde programmet Betygsappen!");
