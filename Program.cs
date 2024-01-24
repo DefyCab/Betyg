@@ -25,18 +25,35 @@ namespace Betyg
                 elevBetyg[i] = BetygSiffra(poäng[i]);
             }
 
-            SkrivUtBetyg(ämnen, elevBetyg);
+            Console.WriteLine("Du har fyllt i dina betygspoäng. Du har nu två val:\n");
+            Console.WriteLine("Skriv ut en lista med dina betyg (1)\nSe statistik om dina betyg(2)");
+            Console.WriteLine("Gör ditt val: ");
+            int anvandarVal = Convert.ToInt32(Console.ReadLine());
+
+            if (anvandarVal == 1)
+            {
+                SkrivUtBetyg(ämnen, elevBetyg);
+            }
+            else if (anvandarVal == 2)
+            {
+                Statistik(elevBetyg);
+            }
+            else
+            {
+                Console.WriteLine("Du har gjort ett ogiltigt val och programmet avslutas.");
+            }
 
             // Här är metoden SkriUtBetyg som tar emot en array med ämnen och en array med betygsiffra som är konverterad
             // från användarens inmatning och sparad i ordning 0-13(14 st). Här paras varje inmatning ihop med respektive ämne och visar betyget i siffror.        
-            static void SkrivUtBetyg(string [] ämnen, char [] elevBetyg){
-
-            Console.WriteLine("Dina betyg:\n");
-
-            for (int i = 0; i < 14; i++)
+            static void SkrivUtBetyg(string[] ämnen, char[] elevBetyg)
             {
-                Console.WriteLine(ämnen[i] + "   " + elevBetyg[i]);
-            }
+
+                Console.WriteLine("Dina betyg:\n");
+
+                for (int i = 0; i < 14; i++)
+                {
+                    Console.WriteLine(ämnen[i] + "   " + elevBetyg[i]);
+                }
             }
 
             // Här är den lokala metoden "LäsPoäng" som ber användaren skriva in betygsdpoängen i respektive ämne. Funktionen eller metoden
@@ -86,6 +103,56 @@ namespace Betyg
                     return 'X';
                 }
             }
+
+            // Statistik metoden använder en forEach loop som adderar värdet 1 till respektive variabel vilken motsvarar betyget."
+
+            static void Statistik(char[] elevBetyg)
+            {
+                int A = 0;
+                int B = 0;
+                int C = 0;
+                int D = 0;
+                int E = 0;
+                int F = 0;
+
+                foreach (char betyg in elevBetyg)
+                {
+                    if (betyg == 'A')
+                    {
+                        A += 1;
+                    }
+                    else if (betyg == 'B')
+                    {
+                        B += 1;
+                    }
+                    else if (betyg == 'C')
+                    {
+                        C += 1;
+                    }
+                    else if (betyg == 'D')
+                    {
+                        D += 1;
+                    }
+                    else if (betyg == 'E')
+                    {
+                        E += 1;
+                    }
+                    else if (betyg == 'F')
+                    {
+                        F += 1;
+                    }
+                }
+
+                // Resultatet skrivs ut på skärmen.
+                Console.WriteLine("Du har " + A + "st A.");
+                Console.WriteLine("Du har " + B + "st B.");
+                Console.WriteLine("Du har " + C + "st C.");
+                Console.WriteLine("Du har " + D + "st D.");
+                Console.WriteLine("Du har " + E + "st E.");
+                Console.WriteLine("Du har " + F + "st F.");
+            }
+
+            Console.WriteLine("\nTack för att du använde programmet Betygsappen!");
         }
     }
 }
