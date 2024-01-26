@@ -64,7 +64,7 @@ namespace Betyg
 
                 // Jag deklarerar här en lokal variabel poäng som inte är samma som "poäng" i Main().
                 int poäng;
-                Console.WriteLine("Skriv din betygspoäng för ämnet: ");
+                Console.WriteLine("Skriv din betygspoäng för ämnet: " + "(50,60,70.80,90 eller 100)");
                 Console.WriteLine(ämnen);
                 poäng = Convert.ToInt32(Console.ReadLine());
 
@@ -73,7 +73,7 @@ namespace Betyg
 
             static char BetygSiffra(int poäng)
             {
-                char[] betyg = { 'A', 'B', 'C', 'D', 'E', 'F' };
+                char[] betyg = [ 'A', 'B', 'C', 'D', 'E', 'F' ];
 
                 if (poäng == 100)
                 {
@@ -151,12 +151,14 @@ namespace Betyg
                     }
                 }
 
-                // Resultatet skrivs ut på skärmen genom en for loop som använder en lokal variabel för att printa ut betygssiffran.
+                // Resultatet skrivs ut på skärmen genom en while-loop som använder en lokal variabel för att printa ut betygssiffran.
 
-                for (int i = 0; i < 6; i++)
+                int i = 0;
+                while (i < 6) 
                 {
                     char[] betyg = ['A', 'B', 'C', 'D', 'E', 'F'];
                     Console.WriteLine("Du har " + antalBetyg[i] + " st " + betyg[i]);
+                    i++;
                 }
                     Console.WriteLine("\nDin totala betygspoäng är: " + totalBetygsPoäng);
             }
@@ -165,9 +167,8 @@ namespace Betyg
         }
     }
 
-// Slutkommentar: Det var väldigt roligt att skriva det här programmet! Jag har tidigare programmerat en del i JavaScript. 
-// Syntaxen är lik men inte identisk, men nu i tredje uppgiften börjar jag få kläm på hur man använder metoder (elelr funktioner) vilket
-// är grunden i JavaScript (att skriva egna funktioner). Arrayer har jag arbetat ganska mycket med och tycker det är roligt att jobba med data.
+// Slutkommentar: Det var väldigt roligt att skriva det här programmet! Nu efter tredje uppgiften börjar jag få kläm på hur man använder metoder (eller funktioner).
+// Arrayer har jag arbetat ganska mycket med och tycker det är roligt att jobba med data.
 
 // Jag avänder mig av git så jag kan gå fram och tillbaka i koden genom verisionhistorik. Det gör det enklare om man vill exprimentera och sen 
 // börja om. Git reset --hard HEAD är ett populärt kommando för min del!
